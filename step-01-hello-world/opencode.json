@@ -1,0 +1,12 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "learn-mcp-step-01": {
+        "type": "remote",
+        "url": "https://learn-mcp-step-01.mahadusman2008.workers.dev/mcp",
+        "oauth": false
+      }
+    }
+  }
+}
