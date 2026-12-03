@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "learn-mcp-step-05",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-02",
+  "vars": { "AUTH_ORIGIN": "https://learn-mcp-step-05.mahadusman2008.workers.dev" },
+  "secrets": { "required": ["BETTER_AUTH_SECRET", "NEON_DATABASE_URL"] },
+  "d1_databases": [
+    {
+      "binding": "AUTH_DB",
+      "database_name": "learn-mcp-step-05-auth",
+      "database_id": "9d59da06-5d44-412c-82bf-6cabfcfa596c",
+      "migrations_dir": "migrations"
+    }
+  ]
+}

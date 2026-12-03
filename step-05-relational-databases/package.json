@@ -1,0 +1,37 @@
+{
+  "name": "learn-mcp-step-05",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "test": "vitest run && npm run test:db",
+    "deploy": "wrangler deploy",
+    "typecheck": "wrangler types && tsc",
+    "test:db": "node --test test/postgres.test.mjs",
+    "db:migrate": "node scripts/db.mjs migrate",
+    "db:grant-read": "node scripts/db.mjs grant-read",
+    "db:seed": "node scripts/db.mjs seed",
+    "db:anomalies": "node scripts/db.mjs anomalies"
+  },
+  "dependencies": {
+    "@better-auth/cimd": "1.7.29",
+    "@better-auth/mcp": "1.7.29",
+    "@better-auth/oauth-provider": "1.7.29",
+    "@modelcontextprotocol/server": "2.4.0",
+    "@neondatabase/serverless": "1.2.2",
+    "agents": "0.34.1",
+    "better-auth": "1.7.29",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "1.10.0",
+    "@electric-sql/pglite": "0.6.1",
+    "@types/node": "26.6.11",
+    "auth": "1.7.29",
+    "typescript": "7.0.2",
+    "vitest": "4.1.12",
+    "wrangler": "4.169.0"
+  },
+  "overrides": { "miniflare": { "ws": "8.23.1" } }
+}
