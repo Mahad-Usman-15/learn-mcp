@@ -1,0 +1,12 @@
+{
+  "shared": {
+    "document_id": "sales-rules",
+    "title": "Distributor Sales Rules",
+    "rules": "1. New customer discount limit is 10 percent on the first order.\n2. Seasonal promotions cannot be combined with a volume rebate.\n3. Opened item returns are accepted within 14 days with a receipt.\n4. Credit terms for approved accounts are net 30 days.\n5. Late payment incurs a service charge after a seven-day grace period."
+  },
+  "enterprise": {
+    "document_id": "sales-rules",
+    "title": "Retailer Sales Rules",
+    "rules": "1. New customer discount limit is 20 percent on the first order.\n2. Seasonal promotions can be combined with a volume rebate when a manager approves.\n3. Opened item returns are accepted within 30 days with a receipt.\n4. Credit terms for approved accounts are net 45 days.\n5. Late payment incurs a service charge after a fourteen-day grace period."
+  }
+}
