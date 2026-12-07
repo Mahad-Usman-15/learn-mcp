@@ -1,0 +1,56 @@
+{
+  "name": "learn-mcp-step-10",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:widgets": "node scripts/build-widgets.mjs",
+    "build:assets": "npm run build:widgets && node scripts/build-skills.mjs",
+    "predev": "npm run build:assets",
+    "dev": "wrangler dev",
+    "pretest": "npm run build:assets",
+    "test": "vitest run && npm run test:db",
+    "predeploy": "npm run build:assets",
+    "deploy": "wrangler deploy",
+    "pretypecheck": "npm run build:assets",
+    "typecheck": "wrangler types && tsc && tsc -p tsconfig.widgets.json",
+    "test:db": "node --test test/postgres.test.mjs",
+    "db:migrate": "node scripts/db.mjs migrate",
+    "db:seed": "node scripts/db.mjs seed",
+    "db:anomalies": "node scripts/db.mjs anomalies",
+    "embed": "node scripts/db.mjs embed",
+    "eval:retrieval": "node scripts/retrieval-eval.mjs"
+  },
+  "dependencies": {
+    "@better-auth/cimd": "1.7.29",
+    "@better-auth/mcp": "1.7.29",
+    "@better-auth/oauth-provider": "1.7.29",
+    "@modelcontextprotocol/ext-apps": "2.0.4",
+    "@modelcontextprotocol/server": "2.4.0",
+    "agents": "0.34.1",
+    "better-auth": "1.7.29",
+    "pg": "8.16.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "1.10.3",
+    "@electric-sql/pglite": "0.6.1",
+    "@electric-sql/pglite-pgvector": "0.1.1",
+    "@types/node": "26.6.11",
+    "@types/pg": "8.15.6",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "auth": "1.7.29",
+    "esbuild": "0.28.2",
+    "typescript": "7.0.2",
+    "vitest": "4.1.12",
+    "wrangler": "4.171.0"
+  },
+  "overrides": {
+    "miniflare": {
+      "ws": "8.23.1"
+    }
+  }
+}
