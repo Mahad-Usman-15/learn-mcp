@@ -1,0 +1,45 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "learn-mcp-step-11",
+	"account_id": "897050ed61c344c546025c546c274735",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-12-07",
+	"durable_objects": {
+		"bindings": [{ "name": "USER_STATE", "class_name": "UserState" }]
+	},
+	"migrations": [{ "tag": "v1", "new_sqlite_classes": ["UserState"] }],
+	"vars": {
+		"AUTH_ORIGIN": "https://learn-mcp-step-11.mahadusmn07.workers.dev",
+		"STOCKROOM_EMBEDDER": "workers-ai"
+	},
+	"ai": { "binding": "AI" },
+	"secrets": {
+		"required": [
+			"BETTER_AUTH_SECRET"
+		]
+	},
+	"hyperdrive": [
+		{
+			"binding": "HYPERDRIVE",
+			"id": "8445535916834ae3b1925b0f222eaced"
+		},
+		{
+			"binding": "HYPERDRIVE_ENTERPRISE",
+			"id": "3266327637ec4e8cb9c18199cc535349"
+		}
+	],
+	"kv_namespaces": [
+		{
+			"binding": "COMPANY_SETTINGS",
+			"id": "339e5d58bfda4404897a28901a676a8a"
+		}
+	],
+	"d1_databases": [
+		{
+			"binding": "AUTH_DB",
+			"database_name": "learn-mcp-step-11-auth",
+			"database_id": "03fd938c-0309-48c3-88ee-9d3ec98eb6d1",
+			"migrations_dir": "migrations"
+		}
+	]
+}
