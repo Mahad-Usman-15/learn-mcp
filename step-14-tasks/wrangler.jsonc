@@ -1,0 +1,68 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "learn-mcp-step-14",
+	"account_id": "897050ed61c344c546025c546c274735",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-12-10",
+	"durable_objects": {
+		"bindings": [{ "name": "USER_STATE", "class_name": "UserState" }]
+	},
+	"migrations": [{ "tag": "v1", "new_sqlite_classes": ["UserState"] }],
+	"workflows": [
+		{ "name": "learn-mcp-step-14-sales-report", "binding": "SALES_REPORT", "class_name": "GenerateSalesReport" }
+	],
+	"queues": {
+		"producers": [{ "binding": "ORDER_IMPORTS", "queue": "learn-mcp-step-14-order-imports" }],
+		"consumers": [
+			{
+				"queue": "learn-mcp-step-14-order-imports",
+				"max_batch_size": 1,
+				"max_batch_timeout": 2,
+				"max_retries": 3,
+				"retry_delay": 20,
+				"dead_letter_queue": "learn-mcp-step-14-order-imports-dlq"
+			},
+			{
+				"queue": "learn-mcp-step-14-order-imports-dlq",
+				"max_batch_size": 1,
+				"max_batch_timeout": 2,
+				"max_retries": 20,
+				"retry_delay": 60
+			}
+		]
+	},
+	"vars": {
+		"AUTH_ORIGIN": "https://learn-mcp-step-14.mahadusmn07.workers.dev",
+		"STOCKROOM_EMBEDDER": "workers-ai"
+	},
+	"ai": { "binding": "AI" },
+	"secrets": {
+		"required": [
+			"BETTER_AUTH_SECRET"
+		]
+	},
+	"hyperdrive": [
+		{
+			"binding": "HYPERDRIVE",
+			"id": "9a3ebffe346d47a5aeea5be6302964e4"
+		},
+		{
+			"binding": "HYPERDRIVE_ENTERPRISE",
+			"id": "20a229f5dbef46f892d94975d4b2f397"
+		}
+	],
+	"kv_namespaces": [
+		{
+			"binding": "COMPANY_SETTINGS",
+			"id": "6516cc19b5b44d1b9d431926f384e7fd"
+		}
+	],
+	"d1_databases": [
+		{
+			"binding": "AUTH_DB",
+			"database_name": "learn-mcp-step-14-auth",
+			"database_id": "c5e2068f-0bfc-4c3e-aef9-7125ed90dac2",
+			"migrations_dir": "migrations"
+		}
+	]
+}
