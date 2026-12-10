@@ -19,7 +19,7 @@ Use the Step 11 connector and either seeded demo company. Sign-in details are in
 1. “Use `add_to_draft` to start a draft order dated December 7, 2026, for customer `alder` with 2 units of `wrap`. Don't submit it.”
 2. “Use `add_to_draft` to add 1 unit of `tape` to that draft, then use `view_draft` to show the two lines and draft ID. Don't submit it.”
 3. In a new chat with the same connection: “Use `view_draft` to show my existing order draft.” Once reviewed: “Submit that draft using `submit_draft` with its draft ID, then use `get_order` to verify the saved order and `view_draft` to check that the draft cleared.”
-4. With an empty draft in the demo account only: “  ” If the host serializes or declines the calls, use the automated concurrency check as evidence of the exact limit.
+4. With an empty draft in the demo account only: “Call `clear_draft` up to 30 times as fast as the client supports. Stop at the first `rate_limited` response and show its retry time. Do not create or submit an order.” If the host serializes or declines the calls, record that behavior and use the automated concurrency check to verify the exact limit.
 
 The object namespace appears in Cloudflare under **Workers & Pages → Durable Objects**. Save `claude.png` and `chatgpt.png` with the client results.
 

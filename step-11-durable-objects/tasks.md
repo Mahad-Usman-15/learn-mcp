@@ -8,4 +8,7 @@
 - [x] Test user and company isolation, parallel writes, expiry, and submission recovery.
 - [x] Build, typecheck, run all 29 tests and the retrieval evaluation, and run a Wrangler deployment dry run.
 - [x] Deploy to the second Cloudflare account and verify the live endpoint with both demo companies.
-- [ ] Collect Claude and ChatGPT screenshots and add the reflection.
+- [x] Add the reflection to `NOTES.md`.
+- [x] Capture draft edits in Claude and ChatGPT, a successful submission in ChatGPT, and a rate-limit error in Claude.
+- [ ] Capture a successful submission in Claude.
+- [ ] Capture a rate-limit error in ChatGPT.
