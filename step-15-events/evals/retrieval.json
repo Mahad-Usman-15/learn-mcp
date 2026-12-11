@@ -1,0 +1,14 @@
+[
+  { "company": "shared", "query": "What is the new customer discount limit on a first order?", "expected": { "document_id": "sales-rules", "line": 1 } },
+  { "company": "shared", "query": "Can I stack seasonal promotions with a volume rebate?", "expected": { "document_id": "sales-rules", "line": 2 } },
+  { "company": "shared", "query": "How many days do opened item returns with a receipt have?", "expected": { "document_id": "sales-rules", "line": 3 } },
+  { "company": "shared", "query": "What credit terms do you offer for approved accounts?", "expected": { "document_id": "sales-rules", "line": 4 } },
+  { "company": "shared", "query": "How long is the late payment grace period before a service charge?", "expected": { "document_id": "sales-rules", "line": 5 } },
+  { "company": "shared", "query": "Which constellation contains the star Betelgeuse?", "expected": "abstain" },
+  { "company": "enterprise", "query": "What is the new customer discount limit on a first order?", "expected": { "document_id": "sales-rules", "line": 1 } },
+  { "company": "enterprise", "query": "Does a manager need to approve combining seasonal promotions and a volume rebate?", "expected": { "document_id": "sales-rules", "line": 2 } },
+  { "company": "enterprise", "query": "How many days do opened item returns with a receipt have?", "expected": { "document_id": "sales-rules", "line": 3 } },
+  { "company": "enterprise", "query": "What credit terms do you offer for approved accounts?", "expected": { "document_id": "sales-rules", "line": 4 } },
+  { "company": "enterprise", "query": "How long is the late payment grace period before a service charge?", "expected": { "document_id": "sales-rules", "line": 5 } },
+  { "company": "enterprise", "query": "Which constellation contains the star Betelgeuse?", "expected": "abstain" }
+]
