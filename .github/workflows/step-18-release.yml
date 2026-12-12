@@ -1,0 +1,113 @@
+name: Step 18 tests and release
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: step-18-deploy-and-test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: step-18-deploy-and-test/package-lock.json
+      - run: npm ci
+      - run: npm run check:architecture
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run eval:retrieval
+      - run: npm run evals -- --validate
+
+  staging:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.STOCKROOM_RELEASE_CONFIGURED == 'true'
+    needs: verify
+    runs-on: ubuntu-latest
+    environment: stockroom-staging
+    concurrency:
+      group: stockroom-step-18-staging
+      cancel-in-progress: false
+    defaults:
+      run:
+        working-directory: step-18-deploy-and-test
+    env:
+      STOCKROOM_STAGING_AUTH_DB_ID: ${{ vars.STOCKROOM_STAGING_AUTH_DB_ID }}
+      STOCKROOM_STAGING_KV_ID: ${{ vars.STOCKROOM_STAGING_KV_ID }}
+      STOCKROOM_STAGING_HYPERDRIVE_ID: ${{ vars.STOCKROOM_STAGING_HYPERDRIVE_ID }}
+      STOCKROOM_STAGING_ENTERPRISE_ID: ${{ vars.STOCKROOM_STAGING_ENTERPRISE_ID }}
+      STOCKROOM_PRODUCTION_DOMAIN: ${{ vars.STOCKROOM_PRODUCTION_DOMAIN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: step-18-deploy-and-test/package-lock.json
+      - run: npm ci
+      - run: npm run build:staging
+      - run: npm run deploy:staging -- --tag "$GITHUB_SHA"
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      - run: node scripts/release-check.mjs --with-evals
+        env:
+          STOCKROOM_RELEASE_URL: ${{ vars.STOCKROOM_RELEASE_URL }}
+          STOCKROOM_RELEASE_FIXTURES: ${{ secrets.STOCKROOM_RELEASE_FIXTURES }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          MCP_EVAL_MIN_PASS_RATE: ${{ vars.MCP_EVAL_MIN_PASS_RATE }}
+      - run: npm run build:production
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stockroom-production-${{ github.sha }}
+          path: step-18-deploy-and-test/.cloudflare/output/
+          include-hidden-files: true
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stockroom-eval-${{ github.sha }}
+          path: step-18-deploy-and-test/evals/automated-results.md
+          if-no-files-found: ignore
+
+  production:
+    needs: staging
+    runs-on: ubuntu-latest
+    environment: stockroom-production
+    concurrency:
+      group: stockroom-step-18-production
+      cancel-in-progress: false
+    defaults:
+      run:
+        working-directory: step-18-deploy-and-test
+    env:
+      STOCKROOM_PRODUCTION_DOMAIN: ${{ vars.STOCKROOM_PRODUCTION_DOMAIN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: step-18-deploy-and-test/package-lock.json
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: stockroom-production-${{ github.sha }}
+          path: step-18-deploy-and-test/.cloudflare/output/
+      - name: Refuse a stale release after approval
+        run: |
+          latest=$(git ls-remote origin refs/heads/main | cut -f1)
+          test "$latest" = "$GITHUB_SHA"
+      - run: npm run deploy:production -- --tag "$GITHUB_SHA"
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      - run: node scripts/release-check.mjs
+        env:
+          STOCKROOM_RELEASE_URL: ${{ vars.STOCKROOM_RELEASE_URL }}
+          STOCKROOM_RELEASE_FIXTURES: ${{ secrets.STOCKROOM_RELEASE_FIXTURES }}
