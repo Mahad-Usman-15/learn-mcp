@@ -1,0 +1,10 @@
+AUTH_ORIGIN=http://localhost:8787
+BETTER_AUTH_SECRET=replace-with-a-random-secret-at-least-32-characters
+CONFIRMATION_SECRET=replace-with-a-different-random-secret-at-least-32-characters
+# Set these in the shell with the corresponding private development connector URLs:
+# CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE
+# CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE_ENTERPRISE
+# For local model evals only, supply ANTHROPIC_API_KEY, MCP_EVAL_URL, and
+# MCP_EVAL_TOKEN through your shell or ignored .dev.vars. Use a staging demo token.
+# Optional Stripe sandbox only: use private BILLING_STRIPE_KEY and
+# BILLING_STRIPE_WEBHOOK values, plus the two build-time price IDs in BILLING.md.
