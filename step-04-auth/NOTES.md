@@ -43,8 +43,6 @@ The live smoke test verified the unauthenticated challenge, both discovery docum
 
 Client sign-in and screenshots have been completed in Claude and ChatGPT. The screenshots are saved in this folder as `claude.JPG` and `chatgpt.JPG`. If ChatGPT cannot complete OAuth with CIMD, select **Dynamic Client Registration** in its OAuth settings and retry.
 
-Project defence link: pending recording.
-
 ## Reflection
 
 - **What I learned:** OAuth identifies the caller, D1 confirms their company membership, and the company-and-user prefix scopes their notes in KV.

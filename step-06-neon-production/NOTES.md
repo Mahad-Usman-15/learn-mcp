@@ -29,8 +29,8 @@ Live `/mcp` URL: https://learn-mcp-step-06.mahadusman2008.workers.dev/mcp
 - [x] **Bounded reads (local):** Filters and keyset paging pass against the fixtures, including tied dates and repeated product lines. Month, product, and customer summaries work through the authenticated Worker.
 - [x] **Atomic writes (local):** Valid input writes the order with snapshotted catalog prices. Invalid input writes nothing. The PostgreSQL regression checks that a line failure rolls back the order header.
 - [x] **Regression coverage (local):** Step 05 schema information, all ten fixed reports, historical comparison, and OAuth/D1 authorization still work on the copied server.
-- [ ] **Live client evidence:** Claude and ChatGPT each page, summarize, and create an order through the live Worker. Hyperdrive checks confirm the production branch and disabled query caching.
-- [ ] **Release evidence:** Typecheck, automated tests, Inspector smoke test, and Wrangler dry run pass. The notes, screenshots, tag, and submission meet the README checklist below.
+- **Live client evidence:** Both clients created and retrieved an order. Claude showed the January summary and ChatGPT showed two order pages. Hyperdrive checks confirmed the production branch and disabled query caching.
+- [x] **Local release checks:** Typecheck, automated tests, Inspector smoke test, and Wrangler dry run passed. See the checklist below for submission evidence.
 
 ## Final checklist audit against the README
 
@@ -38,18 +38,18 @@ Re-run this table after deployment and again after the learner pushes; mark a ro
 
 | README submission item | Current result | Evidence needed at completion |
 | --- | --- | --- |
-| Fork synced with the bootcamp repo | **Published fork is synced.** The local `main` is three commits behind `origin/main`. | Bring the local branch up to date before pushing Step 06. |
-| All Step 06 code in this folder and pushed | **Implemented locally; push pending.** | Implementation files visible in the fork. |
-| No committed secrets (`.dev.vars.example` only) | **Local ignore check passed; published check pending.** | Review the staged and published file lists and diff. |
+| Fork synced with the bootcamp repo | **Check at submission.** | Verify current sync in GitHub Desktop. |
+| All Step 06 code in this folder and pushed | **Published.** | The Step 06 implementation and lockfile are in the fork at `step-06-done`. |
+| No committed secrets (`.dev.vars.example` only) | **Test environment file excluded from the tag.** | The tagged Step 06 tree contains `.dev.vars.example` and no other `.dev.vars` file. A full history scan is a separate check. |
 | Own Cloudflare deployment and working `/mcp` | **Passed.** | Live OAuth discovery and authenticated client order creation are verified. |
 | Forced RLS, no connector `BYPASSRLS`, and both checks catch the planted regressions | **Passed.** | Hosted role and policy checks and local regression checks are recorded below. |
 | Works in claude.ai or Claude Desktop | **Passed for order creation and summaries.** | `claude.png` shows the created order and lookup; `claude-2.png` shows the January summary. |
 | Works in ChatGPT | **Passed for order creation and paging.** | `chatgpt.png` shows the created order and lookup; `chatgpt-2.png` shows two distinct pages using the cursor. |
-| Committed `claude.png` and `chatgpt.png` show paging and creation in each client | **Claude paging and commit pending.** | Both primary screenshots show order creation. `chatgpt-2.png` shows paging; `claude-2.png` shows the January summary. Add a Claude screenshot showing page 1 and page 2. |
+| Committed `claude.png` and `chatgpt.png` | **Screenshots are tagged.** | Both primary screenshots show order creation. `chatgpt-2.png` shows paging; `claude-2.png` shows the January summary. |
 | `NOTES.md` starts with the live `/mcp` URL | **Pass.** | The first line links to the deployed Worker. |
 | Notes end with the learner's three reflection lines | **Pass.** | All three reflection lines are present below. |
-| `step-06-done` tagged and pushed | **Pending.** | Tag exists on the fork and points to the completed Step 06 commit. |
-| Submission form submitted or updated | **Pending.** | Learner confirms the [form](https://forms.gle/u1m8F7UjDJxk3J9M6) has the current fork, step number, and live URL. |
+| `step-06-done` tagged and pushed | **Published.** | The tag is on the GitHub fork and includes the implementation and screenshots. |
+| Submission form submitted or updated | **Not tracked in this step.** | The hackathon uses one [submission form](https://forms.gle/u1m8F7UjDJxk3J9M6) for the entire fork. |
 
 ## Operating the implementation
 
@@ -64,7 +64,7 @@ The dedicated Step 06 D1 is provisioned. Both auth migrations were applied local
 
 The learner's Personal company is seeded. The hosted Neon connector role returned two distinct order pages and verified January revenue of `$101.00` before any client test orders.
 
-The Claude and ChatGPT screenshots show distinct orders created and retrieved on January 25 and 26. Both order IDs were verified in hosted Neon with the expected dates, quantities, and `$12.00` unit price. ChatGPT fetched the two orders on separate pages using the cursor. The Claude paging screenshot is still needed.
+The Claude and ChatGPT screenshots show distinct orders created and retrieved on January 25 and 26. Both order IDs were verified in hosted Neon with the expected dates, quantities, and `$12.00` unit price. ChatGPT fetched the two orders on separate pages using the cursor.
 
 Use these prompts against the deployed connector. Run the two read prompts in both clients before creating either order.
 

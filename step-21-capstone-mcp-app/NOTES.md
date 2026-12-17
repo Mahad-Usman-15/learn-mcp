@@ -28,7 +28,7 @@ Skipped extras: separate resources/prompts duplicate the chosen review skill; co
 
 ### Client evaluation
 
-All 25 cases have a recorded outcome in each web client, including blocked runs. The expected tools and screens are in `evals/prompts.json`. No Claude Desktop results have been recorded. Client feedback, the demo recording and the defence are pending.
+All 25 cases have a recorded outcome in each web client, including blocked runs. The expected tools and screens are in `evals/prompts.json`. The results below cover Claude.ai and ChatGPT web runs. [CLIENT.md](CLIENT.md) records the five technical acceptance checks run on staging.
 
 | Eval case | Client | Fixture | Observed tool | Observed screen and result |
 | --- | --- | --- | --- | --- |

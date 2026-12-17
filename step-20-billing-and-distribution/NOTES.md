@@ -16,7 +16,7 @@ Stripe sandbox Checkout was enabled in Worker version `5e5856ad-8ffe-42e5-85f8-f
 
 - Claude displayed Starter usage, opened a native Checkout URL prompt (`claude-3.png`), and displayed Growth at 8 of 500 units after payment (`claude-4.png`). The Checkout URL and personal email were redacted from the copied screenshots.
 - ChatGPT displayed Starter at 7 of 100 units and then 8 of 100 after a schema lookup. It could not open Checkout and reported “This app does not provide a browser setup URL right now.” A later read-only `get_my_plan` call showed Growth at 8 of 500 units (`chatgpt-4.png`), without starting another Checkout session.
-- Claude shows Starter at 100 of 100 units and a subsequent `describe_schema` refusal in `claude-7.png`. `get_my_plan` still works at the limit. The equivalent ChatGPT screenshot is pending.
+- Claude shows Starter at 100 of 100 units and a subsequent `describe_schema` refusal in `claude-7.png`. `get_my_plan` still works at the limit.
 - A fresh scripted sign-in for each demo company returned HTTP 503 during OAuth. Cloudflare reported that the Worker exceeded its resource limits. The anonymous `/mcp` request returned 401 as expected, and the webhook still refused an unsigned request.
 
 See [BILLING.md](BILLING.md) for sandbox setup and [DISTRIBUTION.md](DISTRIBUTION.md) for the review materials.

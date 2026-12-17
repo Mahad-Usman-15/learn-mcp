@@ -49,7 +49,6 @@ Each `vector(1024)` takes about 4,104 bytes, or **4.1 MB per 1,000 passages** be
 
 - Run `npm run eval:retrieval` offline. Run `npm run eval:retrieval -- --real --inspect` for the Workers AI measurements and query-plan comparison.
 - For real runs and `npm run embed`, set `WORKERS_AI_ACCOUNT_ID` and `WORKERS_AI_API_TOKEN` in the ignored `.env.workers-ai` file. Seed the company first, then run `npm run embed -- --production <company-id>` for shared or `npm run embed -- --enterprise <company-id>` for dedicated. Both commands check the company and tier against D1 before running.
-- Project defence link: Pending recording.
 
 ### Claude and ChatGPT prompts
 
@@ -59,7 +58,7 @@ Connect the Step 08 URL in both clients. The demo sign-ins are in the local igno
 2. “Use Stockroom’s `search_sales_policy` to check whether the company policies say which constellation contains Betelgeuse. If the tool abstains, say the policies don’t cover it.” Capture the abstention.
 3. “Use Stockroom’s `find_products` to find something to protect fragile items while shipping them. Show the top product ID and description.”
 
-`claude.png` shows the Distributor's 10% rule with its line 1 citation and an abstention. `chatgpt.png` shows the Retailer's 20% rule with its line 1 citation; the ChatGPT abstention screenshot is still pending. `claude-2.png` and `chatgpt-2.png` show both clients ranking Kraft Wrap (`wrap`) first.
+`claude.png` shows the Distributor's 10% rule with its line 1 citation and an abstention. `chatgpt.png` shows the Retailer's 20% rule with its line 1 citation. `claude-2.png` and `chatgpt-2.png` show both clients ranking Kraft Wrap (`wrap`) first.
 
 The [project defence](../SUBMITTING.md#10-defend-your-project) can follow a question from the tool call through embedding, Neon retrieval and citation, then explain how the company boundary works.
 

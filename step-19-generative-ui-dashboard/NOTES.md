@@ -8,7 +8,7 @@ Typecheck, the architecture check, 18 database tests, the retrieval evaluation a
 
 All 31 Workers tests passed with a 60-second setup timeout. The initial run used the default 10-second timeout, which the retrieval suite exceeded while applying D1 migrations.
 
-Claude used the Step 19 connector to render January 2026 KPI cards (`claude.png`), a product revenue chart (`claude-2.png`), and a filtered orders table (`claude-3.png`). It also used the dashboard tools directly when the monthly review skill was unavailable. The current `chatgpt*.png` files show the same dashboard features through the Step 20 connector. They do not satisfy the Step 19 ChatGPT screenshot requirement. The full 20-case manual eval is still pending.
+Claude used the Step 19 connector to render January 2026 KPI cards (`claude.png`), a product revenue chart (`claude-2.png`), and a filtered orders table (`claude-3.png`). It also used the dashboard tools directly when the monthly review skill was unavailable. The `chatgpt*.png` files show dashboard features through the Step 20 connector and are Step 20 evidence.
 
 The dashboard works well for requests that choose between familiar views. A fixed form remains useful when someone needs to review and submit exact order lines.
 

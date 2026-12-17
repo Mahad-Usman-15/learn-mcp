@@ -15,7 +15,7 @@ Fork: [Mahad-Usman-15/learn-mcp](https://github.com/Mahad-Usman-15/learn-mcp). T
 
 | Check | Passed? | What I read |
 | --- | --- | --- |
-| 1. Git and GitHub | Fork, clone, and pushed tags for Steps 01–05 verified. The Step 00 diff review, commit, tag, and push in GitHub Desktop are pending. | Step 00 instructions. |
+| 1. Git and GitHub | Fork and clone verified. The fork has the `step-00-done` tag and all build tags from `step-01-done` through `step-21-done`. | Step 00 instructions. |
 | 2. The terminal | All four tools printed versions with Node 24 LTS selected. `STOCKROOM_ENV` was `dev` in the shell that set it and unset in a separate shell. Shell exports reach child processes only; they do not change other terminal sessions. | Step 00 instructions. |
 | 3. Reading TypeScript | Comfortable with the basics (self-assessed). | Reviewed the Step 00 TypeScript topics. |
 | 4. HTTP, JSON and APIs | Comfortable with the basics (self-assessed). The GitHub API returned `HTTP/2 200`, `content-type: application/json; charset=utf-8`, and `default_branch: main`. A missing repository returned `404`. | Reviewed the Step 00 HTTP, JSON, and API topics. |

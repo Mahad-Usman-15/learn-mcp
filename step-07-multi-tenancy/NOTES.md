@@ -12,7 +12,7 @@ Live `/mcp` URL: https://learn-mcp-step-07.mahadusman2008.workers.dev/mcp
 - The database helper selects the binding before opening a tenant-scoped transaction. The company remains transaction-local on either route. See [TENANCY.md](TENANCY.md) for the isolation decision.
 - Added company listing, settings reads and admin updates, invitations, removals, and a company-scoped `get_order` lookup. Neon stores settings under forced RLS; a dedicated Workers KV namespace caches them by company.
 - Applied the same six business migrations to the shared `step-07` Neon branch and the dedicated enterprise database. A replay applied zero migrations. Both routes use Step 07 Hyperdrive configurations with query-result caching off.
-- Typecheck, 8 Worker tests, 11 database tests and Wrangler's deployment dry run passed. Claude and ChatGPT screenshots are pending.
+- Typecheck, 8 Worker tests, 11 database tests and Wrangler's deployment dry run passed. [Claude](claude.png) found the Distributor proof order and got not found for the Retailer proof order. [ChatGPT](chatgpt.png) found the Retailer proof order and got not found for the Distributor proof order.
 - The live MCP smoke test signed in as both demo companies. Each could find its own proof order and neither could find the other's. An admin settings update left the other company unchanged. The test also accepted an invitation only after email verification, reconnected one identity to both companies, refused a member's settings update, and revoked the member's existing token on the next call after removal.
 
 ## What this step changes

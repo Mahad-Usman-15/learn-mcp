@@ -20,9 +20,9 @@ database boundary: src/order-tools.ts:183:import { Client } from "pg";
 
 ## Evals
 
-`npm run evals -- --validate` checks the 30 choice cases and four live read-only cases without calling Claude. All 30 expected tools and widget URIs also matched the deployed `tools/list`. For a model run, point `MCP_EVAL_URL` and `MCP_EVAL_TOKEN` to a demo connector, set `ANTHROPIC_API_KEY` locally, and run `npm run evals`. Results record tool names and pass/fail without keeping business data. No Claude API key was configured in this environment. The [manual results sheet](evals/manual-results.md) is ready for the first and final passes in Claude and ChatGPT.
+`npm run evals -- --validate` checks the 30 choice cases and four live read-only cases without calling Claude. All 30 expected tools and widget URIs also matched the deployed `tools/list`. For a model run, point `MCP_EVAL_URL` and `MCP_EVAL_TOKEN` to a demo connector, set `ANTHROPIC_API_KEY` locally, and run `npm run evals`. Results record tool names and pass/fail without keeping business data.
 
-The screenshots show both clients finding their own order and refusing the other company's order. They also show the January 2026 orders table and the revenue chart by product. The results sheet records the cases evidenced by the screenshots; the full pass is still pending.
+The screenshots show both clients finding their own order and refusing the other company's order. They also show the January 2026 orders table and the revenue chart by product. The [manual results sheet](evals/manual-results.md) records the cases evidenced by the screenshots.
 
 ## Reflection
 

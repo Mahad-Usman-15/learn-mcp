@@ -109,7 +109,7 @@ In Claude and ChatGPT, connect to the Step 05 `/mcp` URL with OAuth and select t
 - All four migrations applied on both `step-05-dev` and the fresh `step-05` Neon branch. Re-running against `step-05` applied zero migrations. On both branches, the read-only role ran all ten reports and the spreadsheet comparison against the demo data.
 - `learn-mcp-step-05` is deployed with its own D1 auth database. The live `/mcp` challenge and both OAuth discovery documents passed.
 
-The learner's Personal company is seeded. Its January 2026 revenue was verified in hosted Neon as $101.00. Claude and ChatGPT testing and the `claude.png` / `chatgpt.png` screenshots are pending.
+The learner's Personal company is seeded. Its January 2026 revenue was verified in hosted Neon as $101.00. The January revenue check returned 101.00 in both [Claude](claude.png) and [ChatGPT](chatgpt.png), matching the database result. Claude noted that its tool response did not specify a currency.
 
 ## Reflection
 

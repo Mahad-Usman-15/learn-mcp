@@ -26,8 +26,6 @@ Typecheck, 26 Workers tests, 17 database tests, and the retrieval evaluation pas
 - `chatgpt.png`: ChatGPT's Retailer connection displayed the same two event types for June 2027, also with USD 12.00 in sales against a USD 1.00 threshold. The Distributor order was absent from the Retailer's results.
 - The additional screenshots show setup, order creation, and the cross-company check. Both clients used the `list_recent_events` fallback. A live MCP check independently matched the captured order IDs to their events and verified that neither company could look up the other's order or use the other's polling cursor.
 
-The milestone defence link is pending.
-
 ## Reflection
 
 - **What I learned:** Saving the event with the order in one transaction keeps rolled-back orders from producing alerts. The queue and scheduled retry let committed events reach clients even if the first send fails.

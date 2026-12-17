@@ -23,8 +23,6 @@ Claude.ai on the Free plan reported that both `company-playbook` and `monthly-sa
 
 The client matrix lists partial Skills support for ChatGPT. ChatGPT rendered the January revenue chart and orders table in `chatgpt.png`, but the screenshot does not show skill activation. In `chatgpt-2.png`, ChatGPT reported that `company-playbook` was unavailable and explicitly attributed the displayed target and reviewer to the values in the prompt. The authenticated MCP checks above are the evidence for actual playbook reads and tenant isolation.
 
-Project defence link: deferred until the final recording round.
-
 ## Reflection
 
 - What I learned: I learned how to reuse one sales review skill across companies while keeping each company's targets and sign-off steps private.
