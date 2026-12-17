@@ -110,3 +110,9 @@ In Claude and ChatGPT, connect to the Step 05 `/mcp` URL with OAuth and select t
 - `learn-mcp-step-05` is deployed with its own D1 auth database. The live `/mcp` challenge and both OAuth discovery documents passed.
 
 The learner's Personal company is seeded. Its January 2026 revenue was verified in hosted Neon as $101.00. Claude and ChatGPT testing and the `claude.png` / `chatgpt.png` screenshots are pending.
+
+## Reflection
+
+- **What I learned:** Normalizing sales data can fix inconsistent customer details without changing the sales totals.
+- **What was hard and how I got past it:** I needed to tell whether a difference came from correcting the data or losing a sale. Comparing the spreadsheet and normalized reports showed that Alder Market’s city was consistent and overall revenue stayed the same.
+- **What I’ll learn next:** I want to learn how row-level security can still protect each company’s records if a query leaves out its company filter.

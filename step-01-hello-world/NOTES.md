@@ -11,3 +11,9 @@ Run `npm test` to send 20 concurrent `greet` calls in the Workers runtime and ve
 ## Deploy
 
 Run `npx wrangler login` and complete Cloudflare sign-in in the browser, then run `npm run deploy`. Wrangler deploys the Worker named `learn-mcp-step-01`; the live MCP endpoint is the URL at the top of this file.
+
+## Reflection
+
+- **What I learned:** A remote MCP tool can take a typed input and return a simple result through a Worker’s `/mcp` endpoint.
+- **What was hard and how I got past it:** Checking one greeting would not tell me whether requests stayed independent. Testing 20 concurrent calls with different names gave me a way to check that.
+- **What I’ll learn next:** I want to learn how tool names, descriptions, and input schemas help a model pick the right tool.

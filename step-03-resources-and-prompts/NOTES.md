@@ -32,3 +32,9 @@ In [ChatGPT Plugins](https://chatgpt.com/plugins), choose **+ → Add custom MCP
 Observed in ChatGPT on December 1, 2026: the chat did not show a menu to attach a note as an MCP resource or select `summarize_notes`. The tool fallback worked: ChatGPT listed and retrieved **Delivery handover (sample)**, showed its full body, and summarized it for `#delivery`. MCP Inspector separately verified the deployed resource and prompt.
 
 If a client lacks those controls, launch MCP Inspector with `npx @modelcontextprotocol/inspector@latest` and connect over **Streamable HTTP** using the same URL. Under **Resources**, list the resources, then select or read a `note://…` URI and verify its full text. Under **Prompts**, list prompts, select `summarize_notes`, and get it both with no tag and with `tag=delivery`. Inspector displays the prompt messages returned by the server; it doesn't generate the summary. Record what each client actually exposes and capture the checklist screenshots.
+
+## Reflection
+
+- **What I learned:** A resource supplies the saved note, while a prompt supplies reusable instructions for what to do with it.
+- **What was hard and how I got past it:** ChatGPT did not show the resource or prompt picker I saw in Claude. I verified both in MCP Inspector and used the note tools to complete the same summary in ChatGPT.
+- **What I’ll learn next:** I want to learn how to make sure both the tools and the note resources respect the signed-in user’s access.

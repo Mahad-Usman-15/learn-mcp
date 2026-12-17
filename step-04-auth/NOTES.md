@@ -44,3 +44,9 @@ The live smoke test verified the unauthenticated challenge, both discovery docum
 Client sign-in and screenshots have been completed in Claude and ChatGPT. The screenshots are saved in this folder as `claude.JPG` and `chatgpt.JPG`. If ChatGPT cannot complete OAuth with CIMD, select **Dynamic Client Registration** in its OAuth settings and retry.
 
 Project defence link: pending recording.
+
+## Reflection
+
+- **What I learned:** OAuth identifies the caller, D1 confirms their company membership, and the company-and-user prefix scopes their notes in KV.
+- **What was hard and how I got past it:** Signing in successfully did not prove that notes were private. I used the isolation tests to check that someone outside the note’s scope could not read it and that membership changes applied to existing tokens.
+- **What I’ll learn next:** I want to see how to enforce company boundaries when data moves from KV keys to relational tables.

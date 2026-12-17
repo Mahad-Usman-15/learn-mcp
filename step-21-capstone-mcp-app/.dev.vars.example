@@ -1,0 +1,3 @@
+BETTER_AUTH_SECRET=replace-with-a-random-local-secret-at-least-32-characters
+CONFIRMATION_SECRET=replace-with-another-random-local-secret-at-least-32-characters
+CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE=postgresql://inventory_connector:placeholder@127.0.0.1:5432/inventory

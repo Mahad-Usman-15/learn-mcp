@@ -1,0 +1,27 @@
+:root {
+  color-scheme: light dark;
+  font-family: var(--font-sans, system-ui, sans-serif);
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+body {
+  margin: 0;
+  color: var(--color-text-primary, CanvasText);
+  background: var(--color-background-primary, Canvas);
+}
+main { padding: 12px; }
+h1 { font-size: 1.1rem; margin: 0 0 .5rem; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+.metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr)); gap: .65rem; }
+.metric-grid > div { border: 1px solid var(--color-border-primary, GrayText); border-radius: .4rem; padding: .65rem; }
+.metric-grid dt { margin-bottom: .2rem; }
+.metric-grid dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+th, td {
+  border-bottom: 1px solid var(--color-border-primary, GrayText);
+  padding: .4rem;
+  overflow-wrap: anywhere;
+}
+label { display: block; margin-bottom: .5rem; }
+input, textarea { display: block; max-width: 100%; box-sizing: border-box; }
+input, textarea, button { font: inherit; margin-top: .2rem; padding: .35rem .5rem; }
+button { margin-right: .4rem; }
