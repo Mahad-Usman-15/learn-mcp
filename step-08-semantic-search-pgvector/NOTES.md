@@ -1,5 +1,7 @@
 Live `/mcp` URL: https://learn-mcp-step-08.mahadusman2008.workers.dev/mcp
 
+Project defence: [Watch the Step 08 recording](https://drive.google.com/file/d/1i0kWZXz5UslkDCAfk3ntah_kzLz3Wish/view?usp=drive_link).
+
 # Step 08 notes: Semantic search with pgvector
 
 **Status:** Step 08 is deployed. Use [tasks.md](tasks.md) to track verification and submission.
