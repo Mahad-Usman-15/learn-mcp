@@ -1,5 +1,7 @@
 Live `/mcp` URL: https://learn-mcp-step-04.mahadusman2008.workers.dev/mcp
 
+Project defence: [Watch the Step 04 recording](https://drive.google.com/file/d/1PTPX83EdgrCjlJJiBwmX4cFkhSE9oacg/view?usp=drive_link).
+
 ## Local verification
 
 From `step-04-auth/`, run `npm ci`, then `npm run typecheck` and `npm test`. The tests run in the Workers runtime with local D1 and KV.
