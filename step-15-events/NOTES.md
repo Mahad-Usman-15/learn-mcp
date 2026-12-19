@@ -1,5 +1,7 @@
 Live `/mcp` URL: https://learn-mcp-step-15.mahadusmn07.workers.dev/mcp
 
+Project defence: [Watch the Step 15 recording](https://drive.google.com/file/d/1WBPIL-bp1rA4JL2c7vtasrYAZiF5FoAV/view?usp=drive_link).
+
 ## Event delivery
 
 Direct orders and submitted drafts write `order.created` in the same Neon transaction as the order. The same transaction writes `sales.threshold_reached` when the order crosses the company's positive monthly USD target. Zero disables the threshold, and the outbox allows one threshold event per company per month. The order path requests background queue delivery after commit; a minute schedule scans for unsent events. The consumer checks the original user and role before publishing and assigns a durable position once. Poll cursors belong to the signed-in user, company, and event type.
