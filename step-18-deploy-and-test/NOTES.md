@@ -1,5 +1,7 @@
 Live `/mcp` URL: https://learn-mcp-step-18.mahadusmn07.workers.dev/mcp
 
+Project defence: [Watch the Step 18 recording](https://drive.google.com/file/d/1OlyAsj2vSlw1xCmq2w6NOwyJfm4FucW1/view?usp=drive_link).
+
 ## Environment decisions
 
 Production runs on the second Cloudflare account and reuses both Step 15 Hyperdrive configurations. Step 18 has separate auth, KV, Durable Objects, queues, Workflow, and four forced-RLS operational tables in `step18_operations`. Earlier Workers remain deployed. Changes to shared sales data remain visible to other Workers that use the same connections and company.
