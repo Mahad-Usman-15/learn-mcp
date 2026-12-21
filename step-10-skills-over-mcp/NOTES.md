@@ -1,5 +1,7 @@
 Live `/mcp` URL: https://learn-mcp-step-10.mahadusman2008.workers.dev/mcp
 
+Project defence: [Recording 1](https://drive.google.com/file/d/1UgP7FXNACJuVE_Ub2DETn2z6Ex4DdJy7/view?usp=sharing) · [Recording 2](https://drive.google.com/file/d/14ySHPUSjcvioeMsUtMxgPmu-6NrURmnm/view?usp=sharing).
+
 ## What changed
 
 - The versioned [`monthly-sales-review`](skills/monthly-sales-review/SKILL.md) skill connects the existing reporting tools into a read-only workflow. Tool descriptions still carry their own input and side-effect rules.
